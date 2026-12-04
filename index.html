@@ -12,43 +12,45 @@
 
 <body>
 
-    <!-- AQW HUD -->
+    <!-- AQW Player HUD -->
     <div class="aqw-hud">
-        <div class="hud-container">
 
-            <!-- Character Portrait -->
-            <div class="character-portrait"></div>
+        <!-- Character Portrait -->
+        <div class="portrait-wrapper">
 
-            <!-- Character Information -->
-            <div class="hud-panel">
-                <div class="character-name"></div>
-                <div class="character-rank"></div>
+            <!-- Empty portrait for now -->
 
-                <div class="status-bar">
-                    <div class="health-bar"></div>
-                </div>
+            <button class="orb-badge badge-mail" title="Contact">
+                ✉
+            </button>
 
-                <div class="status-bar">
-                    <div class="mana-bar"></div>
-                </div>
+            <button class="orb-badge badge-quest" title="Quests">
+                !
+            </button>
 
-                <div class="status-bar">
-                    <div class="experience-bar"></div>
-                </div>
-            </div>
+            <button class="orb-badge badge-bag" title="Inventory">
+                ♟
+            </button>
 
-            <!-- Level Badge -->
-            <div class="level-badge"></div>
+            <span class="orb-badge badge-lvl"></span>
 
-            <!-- HUD Icons -->
-            <div class="hud-icons">
-                <div class="hud-icon">✉</div>
-                <div class="hud-icon">!</div>
-                <div class="hud-icon">▣</div>
-                <div class="hud-icon">☠</div>
-            </div>
+            <span class="orb-badge badge-skull">☠</span>
 
         </div>
+
+        <!-- Character Information -->
+        <div class="stat-plate">
+
+            <div class="character-info">
+                <!-- Character name and class will go here later -->
+            </div>
+
+            <div class="bar hp-bar"></div>
+            <div class="bar mp-bar"></div>
+            <div class="bar sp-bar"></div>
+
+        </div>
+
     </div>
 
 </body>
