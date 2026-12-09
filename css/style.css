@@ -1,0 +1,742 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #242522;
+    font-family: Georgia, serif;
+}
+
+/* Temporary website background */
+.preview-scene {
+    min-height: 100vh;
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 70% 40%,
+            #45483a 0,
+            transparent 43%
+        ),
+        linear-gradient(
+            110deg,
+            #1c211b,
+            #3a392b 55%,
+            #1b1c1a
+        );
+}
+
+/* ==========================================
+   AQW PLAYER HUD
+   Change --hud-top / --hud-left to move it
+   ========================================== */
+.aqw-hud {
+    --hud-top: 5px;
+    --hud-left: 30px;
+
+    position: fixed;
+
+    top: var(--hud-top);
+    left: var(--hud-left);
+
+    width: 354px;
+    height: 150px;
+
+    z-index: 10;
+
+    filter: drop-shadow(
+        0 3px 3px rgba(0,0,0,.8)
+    );
+}
+
+/* STATUS FRAME */
+.status-frame {
+    position: absolute;
+
+    left: 133px;
+    top: 13px;
+
+    width: 216px;
+    height: 116px;
+
+    border-radius: 10px;
+    border: 3px solid #8b806d;
+
+    background: linear-gradient(
+        180deg,
+        #625d53 0%,
+        #393832 9%,
+        #242321 22%,
+        #181817 83%,
+        #39352d 100%
+    );
+
+    box-shadow:
+        0 0 0 2px #171614,
+        inset 0 0 0 2px #151513,
+        inset 0 0 0 4px rgba(173,151,111,.22),
+        0 2px 5px #000;
+}
+
+.status-inner {
+    position: absolute;
+    inset: 8px 7px 7px 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* NAME AND RANK */
+.name-line {
+    height: 19px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+
+    font: bold 14px/19px Arial, sans-serif;
+    color: #ffd23f;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 1px #000;
+
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.rank-line {
+    height: 17px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+
+    font: 11px/17px Arial, sans-serif;
+    color: #cfcfc8;
+    text-shadow: 1px 1px 1px #000;
+
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* STATUS BARS (track + fill + number) */
+.stat-bar {
+    position: relative;
+
+    height: 17px;
+    border: 1px solid #111;
+    background: #0c0c0b;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.34),
+        0 1px 1px #000;
+}
+
+.stat-fill {
+    height: 100%;
+    transition: width .2s ease;
+}
+
+.stat-num {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    font: bold 12px Arial, sans-serif;
+    color: #fff;
+    text-shadow: 1px 1px 1px #000;
+}
+
+.hp {
+    background: linear-gradient(
+        to bottom,
+        #ff7777,
+        #f31313 35%,
+        #c50000
+    );
+}
+
+.mp {
+    background: linear-gradient(
+        to bottom,
+        #8bb5ff,
+        #2362e5 35%,
+        #092c91
+    );
+}
+
+.third {
+    background: linear-gradient(
+        to bottom,
+        #8be98a,
+        #11a51e 35%,
+        #08700e
+    );
+}
+
+/* CHARACTER PORTRAIT FRAME */
+.portrait-frame {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+    padding: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #e0d69b 0%,
+        #8d8c65 18%,
+        #393b30 42%,
+        #d2c68c 70%,
+        #4c432b 100%
+    );
+
+    border: 2px solid #11120f;
+
+    box-shadow:
+        0 0 0 2px #6c704b,
+        inset 0 0 0 2px #25251e,
+        0 2px 5px #000;
+
+    z-index: 2;
+}
+
+.portrait-empty,
+.portrait-img {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    border: 3px solid #171815;
+}
+
+.portrait-empty {
+    background: radial-gradient(
+        circle at 45% 34%,
+        #41413b,
+        #292a27 48%,
+        #151615 78%
+    );
+
+    box-shadow: inset 0 0 12px #000;
+}
+
+.portrait-img {
+    display: block;
+    object-fit: cover;
+    background: #151615;
+}
+
+/* CIRCULAR AQW BUTTONS */
+.round {
+    position: absolute;
+    z-index: 4;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    border: 3px solid #11120f;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #77745d,
+        #494735 48%,
+        #171815 78%
+    );
+
+    box-shadow:
+        inset 0 0 0 2px #a18e59,
+        0 2px 4px #000;
+}
+
+/* MAIL */
+.mail {
+    left: -18px;
+    top: 54px;
+
+    width: 43px;
+    height: 43px;
+
+    color: #f2e5c2;
+    font: 25px Arial, sans-serif;
+}
+
+/* EXCLAMATION */
+.alert {
+    left: 5px;
+    top: 99px;
+
+    width: 43px;
+    height: 43px;
+
+    color: #fff000;
+    font: bold 29px Arial, sans-serif;
+
+    text-shadow: 1px 2px 2px #000;
+}
+
+/* BAG */
+.bag {
+    left: 54px;
+    top: 112px;
+
+    width: 43px;
+    height: 43px;
+
+    color: #c7a24f;
+    font: 25px Arial, sans-serif;
+}
+
+/* SKULL */
+.skull {
+    left: 98px;
+    top: 4px;
+
+    width: 37px;
+    height: 37px;
+
+    color: #aaa99f;
+    font: 20px Arial, sans-serif;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #66665e,
+        #282925 70%
+    );
+}
+
+/* LEVEL BADGE */
+.level {
+    position: absolute;
+
+    z-index: 5;
+
+    left: 91px;
+    top: 92px;
+
+    width: 47px;
+    height: 47px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    border: 3px solid #11120f;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #77776b,
+        #292a27 70%
+    );
+
+    box-shadow:
+        inset 0 0 0 2px #a18e59,
+        0 2px 4px #000;
+
+    font: bold 14px Arial, sans-serif;
+    color: #f2e5c2;
+    text-shadow: 1px 1px 1px #000;
+}
+
+/* ABOUT ME LOGO (large & centered on the website) */
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.hero-img {
+    display: block;
+    width: min(500px, 50vw);
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    transform: translate(12px, -240px);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.75));
+}
+
+/* TEMPORARY scroll space - delete with the spacer div in index.html */
+.test-spacer {
+    height: 100vh;
+}
+/* ABOUT ME BUTTONS (red AQW panels) */
+.hero { position: relative; }
+
+.hero-nav {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 50px);
+    transform: translateX(calc(-50% + 12px));
+    display: flex;
+    gap: 40px;
+}
+
+.hero-btn {
+    width: 210px;
+    height: 70px;
+    cursor: pointer;
+
+    font: bold 26px Georgia, serif;
+    color: #f2e2a8;
+    text-shadow: 0 2px 2px #000, 0 0 6px rgba(0,0,0,.6);
+
+    border: 2px solid #7b1608;
+    border-radius: 10px;
+
+    background:
+        linear-gradient(to bottom, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 48%),
+        linear-gradient(to bottom, #a80d0d 0%, #7d0505 45%, #520000 75%, #7a0a0a 100%);
+
+    box-shadow:
+        inset 0 0 0 1px #d4501f,
+        inset 0 -3px 6px rgba(255,80,40,.25),
+        0 3px 6px rgba(0,0,0,.7);
+}
+
+.hero-btn:hover { filter: brightness(1.2); }
+.hero-btn:active { transform: translateY(1px); }
+/* PARCHMENT SCROLL */
+.scene {
+    pointer-events: none;      /* lets clicks pass through to the buttons */
+    position: relative;
+    z-index: 2;
+    height: 100vh;                        /* one screen per scene */
+}
+
+.scroll {
+    pointer-events: auto;
+    --open: 0;                            /* 0 = closed, 1 = fully open (set by app.js) */
+    width: min(900px, 90vw);
+    margin: 0 auto;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .6));
+}
+
+.scroll-roll {
+    position: relative;
+    z-index: 2;
+    height: 44px;
+    width: calc(100% + 24px);
+    margin-left: -12px;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        to bottom,
+        #7a5a2a 0%,
+        #d9b877 25%,
+        #f1dcab 50%,
+        #c79d56 80%,
+        #7a5a2a 100%
+    );
+}
+
+.scroll-body {
+    height: calc(var(--open) * var(--full, 60vh));   /* --full = real content height (set by app.js) */
+    overflow: hidden;
+
+    background:
+        linear-gradient(to right, rgba(110, 75, 30, .35), transparent 6%, transparent 94%, rgba(110, 75, 30, .35)),
+        radial-gradient(ellipse at 50% 40%, #f2dfb0, #e6c98f 70%, #d2ab6a);
+}
+/* SKILLS PANEL (inside the scroll) */
+.skills-panel {
+    position: relative;
+    margin: 24px;
+    padding: 20px 28px 28px;
+
+    /* image frame: corners stay sharp, edges stretch */
+    border: 36px solid transparent;
+    border-image: url("../img/skills-frame.png") 110 fill / 36px stretch;
+}
+
+.skills-title {
+    margin: 0 0 18px;
+    font: 44px Georgia, serif;
+    color: #ffffff;;
+}
+
+.skills-text {
+    margin: 0 0 14px;
+    font: 17px/1.35 Arial, sans-serif;
+     color: #ffffff;
+}
+
+.skills-tip-title {
+    margin: 0 0 6px;
+    font: 17px Arial, sans-serif;
+    color: #00bfe8;      /* darker cyan so it's readable on the parchment */
+}
+
+/* SKILLS: one horizontal row, big pictures, no box */
+.skill-grid {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.skill-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+}
+
+.skill-slot {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+}
+/* shrink skill 4 so it matches the others */
+.skill-cell:nth-child(4) .skill-slot img {
+    transform: scale(.82);
+}
+.skill-slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .6));
+}
+
+.skill-name {
+    margin-top: 8px;
+    font: bold 18px Arial, sans-serif;
+    color: #f2e2a8;
+    text-shadow: 1px 1px 2px #000;
+}
+
+@media (max-width: 700px) {
+    .skill-grid { flex-wrap: wrap; justify-content: center; }
+    .skill-cell { flex: 0 0 30%; }
+}
+/* SIDE CHARACTERS (fade + slide in with the scroll) */
+.side-char {
+    position: fixed;
+    bottom: 0;
+    z-index: 1;
+
+    max-height: 200vh;         /* character size: change here */
+    max-width: 24vw;
+    width: auto;
+    height: auto;
+
+    pointer-events: none;
+    opacity: var(--chars, 0);
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .6));
+}
+
+/* LEFT CHARACTER */
+.side-char-left {
+    --x: 0vw;            /* distance from the LEFT edge: bigger = moves right */
+    --y: 90px;            /* distance from the BOTTOM: bigger = moves up */
+    max-height: 65vh;    /* size */
+
+    left: var(--x);
+    bottom: var(--y);
+    transform: translateX(calc((1 - var(--chars, 0)) * -120px));
+}
+
+/* RIGHT CHARACTER */
+.side-char-right {
+    --x: 0vw;            /* distance from the RIGHT edge: bigger = moves left */
+    --y: 60px;            /* distance from the BOTTOM: bigger = moves up */
+    max-height: 200vh;    /* size */
+
+    right: var(--x);
+    bottom: var(--y);
+    transform: translateX(calc((1 - var(--chars, 0)) * 120px));
+}
+/* ========== LIFE scene characters ========== */
+.stage-life .side-char-left {
+    --x: 0vw;          /* bigger = moves right */
+    --y: 90px;         /* bigger = moves up */
+    max-height: 100vh;  /* size: height */
+    max-width: 50vw;   /* size: width limit, raise it if the character won't grow */
+}
+
+.stage-life .side-char-right {
+    --x: 0vw;          /* bigger = moves left */
+    --y: 60px;         /* bigger = moves up */
+    max-height: 65vh;
+    max-width: 24vw;
+}
+
+/* ========== EDUCATION scene characters ========== */
+.stage-edu .side-char-left {
+    --x: 0vw;
+    --y: 90px;
+    max-height: 65vh;
+    max-width: 24vw;
+}
+
+.stage-edu .side-char-right {
+    --x: 0vw;
+    --y: 60px;
+    max-height: 65vh;
+    max-width: 24vw;
+}
+
+/* no room on small screens */
+@media (max-width: 1100px) {
+    .side-char,
+    .ground { display: none; }
+}
+
+/* GROUND for the side characters (fades in with them) */
+.ground {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 95vh;               /* ground height: change here */
+    z-index: 0;
+
+    pointer-events: none;
+    opacity: var(--chars, 0);
+
+    background: url("../img/ground1.png") center bottom / cover no-repeat;
+
+    /* soft top edge so it blends into the page */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+}
+/* SCENES: Skills, Life, Education */
+.scene-skills { margin-top: calc(180px - 50vh); }   /* sits right under the buttons */
+
+
+/* different background (ground) per scene */
+.stage-life .ground {
+    background-image: url("../img/life-bg.png");
+    height: 95vh;                         /* box height: bigger = taller */
+    background-size: cover;               /* image size, see options below */
+    background-position: center bottom;   /* which part of the image shows */
+}
+
+.stage-edu .ground {
+    background-image: url("../img/edu-bg.png");
+    height: 100vh;
+    background-size: cover;
+    background-position: center bottom;
+}
+/* SCHOOL LOGO (inside the Education panel, right side) */
+.school-logo {
+    position: absolute;
+    top: 50%;
+    right: 70px;                 /* bigger = moves left */
+    transform: translateY(-50%);  /* centered up and down */
+
+    width: 180px;                 /* logo size */
+    height: auto;
+
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .6));
+}
+
+@media (max-width: 800px) {
+    .school-logo { display: none; }   /* no room on small screens */
+}
+/* HUD ICON FIXES (match the reference) */
+.round svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+}
+
+.round.skull svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* skull button: lighter grey circle with grey rim */
+.round.skull {
+    background: radial-gradient(circle at 35% 25%, #77776f, #34342f 75%);
+    box-shadow: inset 0 0 0 2px #8d8d86, 0 2px 4px #000;
+}
+
+/* yellow "!" with a dark outline */
+.round.alert {
+    color: #ffe600;
+    text-shadow: -1px 0 #000, 1px 0 #000, 0 -1px #000, 0 1px #000, 1px 2px 2px #000;
+}
+
+/* level number: white, larger */
+.level {
+    color: #ffffff;
+    font: 19px Arial, sans-serif;
+}
+
+/* PICTURES GALLERY (3 on top, 2 below, centered) */
+.photo-gallery {
+    max-width: 600px;          /* fits exactly 3 per row; change with the photo size */
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.photo {
+    width: 180px;              /* photo size */
+    height: 140px;
+    overflow: hidden;
+
+    border: 4px solid #17181a;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #5b5e64, #25272b);
+
+    box-shadow:
+        inset 0 0 0 2px #7d8087,
+        0 3px 6px rgba(0, 0, 0, .7);
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* use "contain" to show the whole picture */
+}
+/* MOBILE RESPONSIVENESS */
+/* HERO BACKGROUND IMAGE (top area, ends above the buttons) */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 500px;               /* make taller/shorter here */
+    z-index: 0;
+
+    background: url("../img/bg.png") center / cover no-repeat;
+
+    /* fade the bottom edge into the page background */
+    -webkit-mask-image: linear-gradient(to bottom, #000 100%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+/* keep the logo and buttons in front of the background */
+.hero-img { position: relative; }
+.hero-img,
+.hero-nav { z-index: 1; }
+@media (max-width: 430px) {
+    .aqw-hud {
+        --hud-top: 7px;
+        --hud-left: 28px;
+
+        transform: scale(.86);
+        transform-origin: top left;
+    }
+    .hero-nav { gap: 10px; }
+    .hero-btn { width: 100px; height: 52px; font-size: 18px; }
+}
