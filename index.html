@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQW Portfolio - Saber</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Vue mounts here -->
+    <main class="preview-scene" id="app">
+
+        <!-- ================= AQW PLAYER HUD (all values hardcoded) ================= -->
+        <section class="aqw-hud">
+
+            <!-- STAT PLATE (behind the portrait) -->
+            <div class="status-frame">
+                <div class="status-inner">
+
+                    <div class="name-line">Anthony Llanes Tiglao</div>
+                    <div class="rank-line">IT College Student, Rank 2</div>
+
+                    <!-- RED: HP (change width % to show a partial bar) -->
+                    <div class="stat-bar">
+                        <div class="stat-fill hp" style="width: 100%;"></div>
+                        <span class="stat-num">100</span>
+                    </div>
+
+                    <!-- BLUE: MP -->
+                    <div class="stat-bar">
+                        <div class="stat-fill mp" style="width: 100%;"></div>
+                        <span class="stat-num">100</span>
+                    </div>
+
+                    <!-- GREEN: Stamina -->
+                    <div class="stat-bar">
+                        <div class="stat-fill third" style="width: 100%;"></div>
+                        <span class="stat-num">100</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CHARACTER PORTRAIT -->
+            <div class="portrait-frame">
+                <!-- To add your avatar: delete the empty div and use the img line below -->
+                <!-- <img class="portrait-img" src="img/avatar.png" alt="Character portrait"> -->
+               <img class="portrait-img" src="img/avatar.png" alt="Character portrait">
+            </div>
+
+            <!-- ORBITAL BADGES -->
+            <div class="round skull">
+    <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 5 7.4 5 13.2c0 3.6 1.7 6 3.8 7.4V25c0 1 .8 1.8 1.8 1.8h2v-2.3h1.6v2.3h3.6v-2.3h1.6v2.3h2c1 0 1.8-.8 1.8-1.8v-4.4c2.1-1.4 3.8-3.8 3.8-7.4C27 7.4 22.6 3 16 3z" fill="#2e2e2c" stroke="#8a8a84" stroke-width="1"/><ellipse cx="11.5" cy="14" rx="3" ry="3.4" fill="#0d0d0d"/><ellipse cx="20.5" cy="14" rx="3" ry="3.4" fill="#0d0d0d"/><path d="M16 17.5l-1.6 3.2h3.2z" fill="#0d0d0d"/></svg>
+</div>
+
+<div class="round mail">
+    <svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="2" fill="#ecdcb6" stroke="#2a2216" stroke-width="1.6"/><path d="M4.8 9.5L16 18l11.2-8.5" fill="none" stroke="#2a2216" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div>
+
+<div class="round alert">!</div>
+
+<div class="round bag">
+    <svg viewBox="0 0 32 32"><path d="M12 9c1.5-2.5 6.5-2.5 8 0l-1 3c4 2 7 6 7 10 0 3-3 5-10 5S6 25 6 22c0-4 3-8 7-10z" fill="#c8924a" stroke="#4a2a0e" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.6 12.4c2 1.4 4.8 1.4 6.8 0" fill="none" stroke="#4a2a0e" stroke-width="1.4"/><path d="M11 8c1-2 2.6-3 3.6-2.6.8.4 1 1.4 1.4 1.4s.6-1 1.4-1.4C18.4 5 20 6 21 8" fill="none" stroke="#4a2a0e" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="12" cy="21" rx="2.4" ry="3.4" fill="#e8b66a" opacity=".6"/></svg>
+</div>
+
+            <!-- LEVEL BADGE (bottom-right of portrait) -->
+            <div class="level">20</div>
+
+        </section>
+
+        <!-- ABOUT ME LOGO -->
+               <section class="hero">
+            <div class="hero-bg"></div>
+            <img class="hero-img" src="img/about-me.png" alt="About Me">
+
+            <nav class="hero-nav">
+                <button class="hero-btn" type="button" data-scene="life">Pictures</button>
+                <button class="hero-btn" type="button" data-scene="skills">Skills</button>
+                <button class="hero-btn" type="button" data-scene="edu">Education</button>
+            </nav>
+        </section>
+
+        
+
+                <!-- PARCHMENT SCROLL (unrolls as you scroll down) -->
+        <section class="scene scene-skills">
+            <div class="scroll">
+                <div class="scroll-roll"></div>
+                <div class="scroll-body">
+                                        <div class="skills-panel">
+                                                <h2 class="skills-title">IT College Student (Rank 2)</h2>
+
+                        <p class="skills-text">
+                            Hello im just a normal human being with these skills
+                        </p>
+
+                        <p class="skills-tip-title">Overview:</p>
+
+                        <p class="skills-text">
+                            I genuinely enjoy talking to and connecting with people, whether it’s just a casual chat or getting to know someone new. Beyond being social, my current skill set revolves around staying consistent with weightlifting, building up my foundational coding knowledge, and truly mastering the everyday arts of eating and sleeping 
+                            
+                        </p>
+
+                                                    <div class="skill-grid">
+                            <div class="skill-cell"><div class="skill-slot"><img src="img/skill1.png" alt="Skill 1"></div><div class="skill-name">Skill 1</div></div>
+                            <div class="skill-cell"><div class="skill-slot"><img src="img/skill2.png" alt="Skill 2"></div><div class="skill-name">Skill 2</div></div>
+                            <div class="skill-cell"><div class="skill-slot"><img src="img/skill3.png" alt="Skill 3"></div><div class="skill-name">Skill 3</div></div>
+                            <div class="skill-cell"><div class="skill-slot"><img src="img/skill4.png" alt="Skill 4"></div><div class="skill-name">Skill 4</div></div>
+                            <div class="skill-cell"><div class="skill-slot"><img src="img/skill5.png" alt="Skill 5"></div><div class="skill-name">Skill 5</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-roll"></div>
+            </div>
+        </section>
+
+        <!-- LIFE SCROLL -->
+        <section class="scene scene-life">
+            <div class="scroll">
+                <div class="scroll-roll"></div>
+                <div class="scroll-body">
+                    <div class="skills-panel">
+                        <h2 class="skills-title">Pictures</h2>
+                        <p class="skills-text">My Pictures.</p>
+                    </div>
+                    
+                    <div class="photo-gallery">
+                        <div class="photo"><img src="img/pic1.png" alt="Picture 1"></div>
+                        <div class="photo"><img src="img/pic2.png" alt="Picture 2"></div>
+                        <div class="photo"><img src="img/pic3.png" alt="Picture 3"></div>
+                        <div class="photo"><img src="img/pic4.png" alt="Picture 4"></div>
+                        <div class="photo"><img src="img/pic5.png" alt="Picture 5"></div>
+                    </div>
+                </div>
+                <div class="scroll-roll"></div>
+            </div>
+        </section>
+
+        <!-- EDUCATION SCROLL -->
+        <section class="scene scene-edu">
+            <div class="scroll">
+                <div class="scroll-roll"></div>
+                <div class="scroll-body">
+                    <div class="skills-panel">
+                        <h2 class="skills-title">Education</h2>
+                        <img class="school-logo" src="img/school-logo.png" alt="Asia Pacific College">
+                        <p class="skills-text">Bachelor of Science in Information Technology.</p>
+                        <p class="skills-text">Asia Pacific College</p>
+                        <p class="skills-text">2025 – Present</p>
+                        <p class="skills-text">Currently pursuing a degree in Information Technology</p>
+                    </div>
+                </div>
+                <div class="scroll-roll"></div>
+            </div>
+        </section>
+
+        <!-- ============ STAGES: background + characters (one per scroll) ============ -->
+
+        <!-- SKILLS stage (your current ground + characters) -->
+        <div class="stage stage-skills">
+            <div class="ground"></div>
+            <img class="side-char side-char-left" src="img/char-left.png" alt="">
+            <img class="side-char side-char-right" src="img/char-right.png" alt="">
+        </div>
+
+        <!-- LIFE stage -->
+        <div class="stage stage-life">
+            <div class="ground"></div>
+            <img class="side-char side-char-left" src="img/life-left.png" alt="">
+            <img class="side-char side-char-right" src="img/life-right.png" alt="">
+        </div>
+
+        <!-- EDUCATION stage -->
+        <div class="stage stage-edu">
+            <div class="ground"></div>
+            <img class="side-char side-char-left" src="img/edu-left.png" alt="">
+            <img class="side-char side-char-right" src="img/edu-right.png" alt="">
+        </div>
+
+    </main>
+
+    <!-- Vue 3 via CDN -->
+    <script src="https://unpkg.com/vue@3.4.21/dist/vue.global.prod.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
